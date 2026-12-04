@@ -1,17 +1,32 @@
-from abc import ABC
-from typing import TYPE_CHECKING
+"""Controllers with explicit constructor injection."""
 
-from model import ObservableModel
+from abc import ABC, abstractmethod
+from typing import Generic, TypeVar
 
-if TYPE_CHECKING:
-    from view import View
+from .model import ModelT
+
+ViewT = TypeVar("ViewT")
 
 
-class Controller(ABC):
+class BaseController(ABC, Generic[ModelT, ViewT]):
+    """Connect user actions to model operations.
 
-    def __init__(self, view_cls: 'type[View]', model: ObservableModel):
+    Override bind_actions and call it after construction to connect the UI.
+    Views can be replaced by test doubles without constructing a window.
+    """
 
-        self._view = view_cls(self, model)
+    def __init__(self, model: ModelT, view: ViewT) -> None:
         self._model = model
+        self._view = view
 
-        self._view.mainloop()
+    @property
+    def model(self) -> ModelT:
+        return self._model
+
+    @property
+    def view(self) -> ViewT:
+        return self._view
+
+    @abstractmethod
+    def bind_actions(self) -> None:
+        """Connect widget commands to controller methods."""
