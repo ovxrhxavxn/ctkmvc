@@ -1,13 +1,15 @@
 [project]
 name = "ctkmvc"
 version = "0.1.0"
-description = "Add your description here"
+description = "Active MVC building blocks for CustomTkinter applications"
 readme = "README.md"
 authors = [
     { name = "Ivan Kirov", email = "evankirk@vk.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "customtkinter>=5.2.2,<6",
+]
 
 [build-system]
 requires = ["uv_build>=0.13.7,<0.14.0"]
